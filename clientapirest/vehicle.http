@@ -10,6 +10,10 @@ GET http://localhost:3001/api/v1/vehicle/jeep/4/seats/7
 
 ###
 
+GET http://localhost:3001/api/v1/vehicle?brand=honda&seats=2&uppercase=true
+
+###
+
 POST http://localhost:3001/api/v1/vehicle
 
 ###
