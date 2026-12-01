@@ -3,43 +3,32 @@ import {
   Controller,
   Delete,
   Get,
+  Headers,
   Param,
   Patch,
   Post,
   Put,
   Query,
 } from '@nestjs/common';
-
-// Interface temporária para tipar o payload do veículo antes da migração para DTO
-interface Vehicle {
-  brand: string;
-  model: string;
-  color: string;
-  year: number;
-  seats: number;
-  doors: number;
-}
+import { SaveVehicleDto } from './dto/save-vehicle.dto';
+import { SaveVehicleHeadersDto } from './dto/save-vehicle-headers.dto';
+import { FindVehicleDto } from './dto/find-vehicle.dto';
+import { FindByIdVehicleDto } from './dto/find-by-id-vehicle.dto';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
+  // Recebe todos os query params agrupados no objeto tipado por FindVehicleDto
   @Get()
-  findAll(
-    @Query('seats') seats: string,
-    @Query('uppercase') uppercase: string,
-    @Query('brand') brand: string,
-    @Query('doors') doors: string,
-  ) {
-    console.log('SEATS: ', seats);
-    console.log('UPPERCASE: ', uppercase);
-    console.log('BRAND: ', brand);
-    console.log('DOORS: ', doors);
+  findAll(@Query() data: FindVehicleDto) {
+    console.log('Dados via Query String: ', data);
 
     // TODO: Retornar todos os registros de veículos
     return [{ brand: 'Toyota' }, { brand: 'Ford' }];
   }
 
+  // @Param('id') extrai o valor literal do segmento :id (ex: '1')
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: FindByIdVehicleDto) {
     console.log('ID: ', id);
 
     // TODO: Recuperar um veículo por id
@@ -60,14 +49,14 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
-  // Captura o corpo JSON da requisição via @Body() e tipa com a interface Vehicle
+  // Combina @Body() tipado com SaveVehicleDto e @Headers() tipado com SaveVehicleHeaders
   @Post()
-  save(@Body() body: Vehicle) {
-    // TODO: Tipo do parâmetro para DTO
-    // Exibe o objeto completo enviado no corpo da requisição
-    console.log(body);
-    // Acessa com segurança a propriedade model (retorna 'Corola' no payload de teste)
-    console.log(body?.model);
+  save(
+    @Body() body: SaveVehicleDto,
+    @Headers() headers: SaveVehicleHeadersDto,
+  ) {
+    console.log('BODY: ', body);
+    console.log('HEADERS: ', headers);
 
     // TODO: Registrar um veículo
     return { message: 'Registra um veículo.' };

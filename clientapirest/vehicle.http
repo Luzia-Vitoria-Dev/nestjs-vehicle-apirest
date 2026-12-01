@@ -1,16 +1,16 @@
-// GET http://localhost:3001/api/v1/vehicle
+GET http://localhost:3001/api/v1/vehicle
 
 ###
 
-// GET http://localhost:3001/api/v1/vehicle/1
+GET http://localhost:3001/api/v1/vehicle/1
 
 ###
 
-// GET http://localhost:3001/api/v1/vehicle/jeep/4/seats/7
+GET http://localhost:3001/api/v1/vehicle/jeep/4/seats/7
 
 ###
 
-// GET http://localhost:3001/api/v1/vehicle?brand=honda&seats=2&uppercase=true
+GET http://localhost:3001/api/v1/vehicle?brand=honda&seats=2&uppercase=true
 
 ###
 
