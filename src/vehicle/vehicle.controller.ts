@@ -49,7 +49,7 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
-  // Combina @Body() tipado com SaveVehicleDto e @Headers() tipado com SaveVehicleHeaders
+  // Recebe tanto JSON quanto x-www-form-urlencoded no @Body() conforme o Content-Type
   @Post()
   save(
     @Body() body: SaveVehicleDto,
