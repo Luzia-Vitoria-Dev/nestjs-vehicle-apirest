@@ -1,20 +1,30 @@
-GET http://localhost:3001/api/v1/vehicle
+// GET http://localhost:3001/api/v1/vehicle
 
 ###
 
-GET http://localhost:3001/api/v1/vehicle/1
+// GET http://localhost:3001/api/v1/vehicle/1
 
 ###
 
-GET http://localhost:3001/api/v1/vehicle/jeep/4/seats/7
+// GET http://localhost:3001/api/v1/vehicle/jeep/4/seats/7
 
 ###
 
-GET http://localhost:3001/api/v1/vehicle?brand=honda&seats=2&uppercase=true
+// GET http://localhost:3001/api/v1/vehicle?brand=honda&seats=2&uppercase=true
 
 ###
 
 POST http://localhost:3001/api/v1/vehicle
+Content-Type: application/json
+
+{
+    "brand": "Toyota",
+    "model": "Corola",
+    "color": "Prata",
+    "year": 2022,
+    "seats": 4,
+    "doors": 4
+}
 
 ###
 

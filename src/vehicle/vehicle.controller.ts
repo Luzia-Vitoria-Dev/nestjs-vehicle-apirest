@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   Delete,
   Get,
@@ -8,6 +9,16 @@ import {
   Put,
   Query,
 } from '@nestjs/common';
+
+// Interface temporária para tipar o payload do veículo antes da migração para DTO
+interface Vehicle {
+  brand: string;
+  model: string;
+  color: string;
+  year: number;
+  seats: number;
+  doors: number;
+}
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -49,8 +60,15 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
+  // Captura o corpo JSON da requisição via @Body() e tipa com a interface Vehicle
   @Post()
-  save() {
+  save(@Body() body: Vehicle) {
+    // TODO: Tipo do parâmetro para DTO
+    // Exibe o objeto completo enviado no corpo da requisição
+    console.log(body);
+    // Acessa com segurança a propriedade model (retorna 'Corola' no payload de teste)
+    console.log(body?.model);
+
     // TODO: Registrar um veículo
     return { message: 'Registra um veículo.' };
   }
