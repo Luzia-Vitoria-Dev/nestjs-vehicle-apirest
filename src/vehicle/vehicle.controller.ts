@@ -9,11 +9,16 @@ import {
   Post,
   Put,
   Query,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
 import { SaveVehicleDto } from './dto/save-vehicle.dto';
 import { SaveVehicleHeadersDto } from './dto/save-vehicle-headers.dto';
 import { FindVehicleDto } from './dto/find-vehicle.dto';
 import { FindByIdVehicleDto } from './dto/find-by-id-vehicle.dto';
+import { FileInterceptor } from '@nestjs/platform-express';
+import type { Express } from 'express';
+import 'multer';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -49,13 +54,19 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
-  // Recebe tanto JSON quanto x-www-form-urlencoded no @Body() conforme o Content-Type
+  // Intercepta o campo 'cover' de requisições multipart/form-data via Multer
   @Post()
+  @UseInterceptors(FileInterceptor('cover'))
   save(
     @Body() body: SaveVehicleDto,
+    @UploadedFile() cover: Express.Multer.File,
     @Headers() headers: SaveVehicleHeadersDto,
   ) {
+    // Campos de texto enviados no form-data
     console.log('BODY: ', body);
+    // Metadados e buffer/arquivo processado pelo FileInterceptor('cover')
+    console.log('COVER: ', cover);
+    // Cabeçalhos HTTP da requisição
     console.log('HEADERS: ', headers);
 
     // TODO: Registrar um veículo
