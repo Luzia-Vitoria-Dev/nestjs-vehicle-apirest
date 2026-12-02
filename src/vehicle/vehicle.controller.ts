@@ -19,16 +19,17 @@ import { FindByIdVehicleDto } from './dto/find-by-id-vehicle.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { Express } from 'express';
 import 'multer';
+import { VehicleService } from './vehicle.service';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
+  // Injeta VehicleService automaticamente via construtor (Dependency Injection)
+  constructor(private vehicleService: VehicleService) {}
+
   // Recebe todos os query params agrupados no objeto tipado por FindVehicleDto
   @Get()
   findAll(@Query() data: FindVehicleDto) {
-    console.log('Dados via Query String: ', data);
-
-    // TODO: Retornar todos os registros de veículos
-    return [{ brand: 'Toyota' }, { brand: 'Ford' }];
+    return this.vehicleService.findAll(data);
   }
 
   // @Param('id') extrai o valor literal do segmento :id (ex: '1')
