@@ -7,6 +7,7 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Put,
@@ -77,17 +78,27 @@ export class VehicleController {
     return { message: 'Registra um veículo.' };
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string) {
+  // Converte query param 'id' e campos numéricos do body para number com ParseIntPipe
+  @Patch()
+  update(
+    @Query('id', ParseIntPipe) id: number,
+    @Body('brand') brand: string,
+    @Body('model') model: string,
+    @Body('color') color: string,
+    @Body('year', ParseIntPipe) year: number,
+    @Body('seats', ParseIntPipe) seats: number,
+    @Body('year', ParseIntPipe) doors: number,
+  ) {
     console.log('ID: ', id);
+    console.log(brand, model, color, year, seats, doors);
 
     // TODO: Atualizar de um veículo (parcial)
     return { message: 'Atualiza parte de um veículo.' };
   }
 
-  // Usa HttpStatus.ACCEPTED (202) no res.status() do Express via @Res()
+  // Converte o parâmetro de rota :id para number antes de montar a resposta 202
   @Put(':id')
-  replace(@Param('id') id: string, @Res() res: Response) {
+  replace(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
     console.log('ID: ', id);
 
     // TODO: Atualizar todos os dados de um veículo (substituir)
