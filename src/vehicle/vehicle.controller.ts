@@ -4,11 +4,13 @@ import {
   Delete,
   Get,
   Headers,
+  HttpCode,
   Param,
   Patch,
   Post,
   Put,
   Query,
+  Res,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
@@ -17,7 +19,7 @@ import { SaveVehicleHeadersDto } from './dto/save-vehicle-headers.dto';
 import { FindVehicleDto } from './dto/find-vehicle.dto';
 import { FindByIdVehicleDto } from './dto/find-by-id-vehicle.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
-import type { Express } from 'express';
+import type { Express, Response } from 'express';
 import 'multer';
 import { VehicleService } from './vehicle.service';
 
@@ -82,15 +84,20 @@ export class VehicleController {
     return { message: 'Atualiza parte de um veículo.' };
   }
 
+  // Manipula diretamente a resposta do Express com @Res() para definir status 202 e JSON
   @Put(':id')
-  replace(@Param('id') id: string) {
+  replace(@Param('id') id: string, @Res() res: Response) {
     console.log('ID: ', id);
 
     // TODO: Atualizar todos os dados de um veículo (substituir)
-    return { message: 'Atualiza todos os dados de um veículo' };
+    return res
+      .status(202)
+      .json({ message: 'Atualiza todos os dados de um veículo' });
   }
 
+  // Sobrescreve o status padrão de resposta para 204 (No Content) mantendo a abordagem padrão do Nest.js
   @Delete(':id')
+  @HttpCode(204)
   delete(@Param('id') id: string) {
     console.log('ID: ', id);
 
