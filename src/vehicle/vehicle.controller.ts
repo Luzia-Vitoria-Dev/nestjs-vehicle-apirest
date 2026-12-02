@@ -5,6 +5,7 @@ import {
   Get,
   Headers,
   HttpCode,
+  HttpStatus,
   Param,
   Patch,
   Post,
@@ -84,20 +85,20 @@ export class VehicleController {
     return { message: 'Atualiza parte de um veículo.' };
   }
 
-  // Manipula diretamente a resposta do Express com @Res() para definir status 202 e JSON
+  // Usa HttpStatus.ACCEPTED (202) no res.status() do Express via @Res()
   @Put(':id')
   replace(@Param('id') id: string, @Res() res: Response) {
     console.log('ID: ', id);
 
     // TODO: Atualizar todos os dados de um veículo (substituir)
     return res
-      .status(202)
+      .status(HttpStatus.ACCEPTED)
       .json({ message: 'Atualiza todos os dados de um veículo' });
   }
 
-  // Sobrescreve o status padrão de resposta para 204 (No Content) mantendo a abordagem padrão do Nest.js
+  // Usa HttpStatus.NO_CONTENT (204) com @HttpCode() mantendo a resposta padrão do Nest.js
   @Delete(':id')
-  @HttpCode(204)
+  @HttpCode(HttpStatus.NO_CONTENT)
   delete(@Param('id') id: string) {
     console.log('ID: ', id);
 
