@@ -16,8 +16,6 @@ export class CurrencyPipe implements PipeTransform {
   ) {}
 
   transform(value: any) {
-    console.log('Dentro do Pipe: ', value);
-
     // Converte string no padrão pt-BR (ex.: "95.000,00") para número antes de formatar
     if (typeof value === 'string') {
       // TODO: Converter para number e aplicar máscara monetária

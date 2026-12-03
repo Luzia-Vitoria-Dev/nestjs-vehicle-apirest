@@ -19,6 +19,7 @@ import {
   Res,
   UploadedFile,
   UseInterceptors,
+  UsePipes,
 } from '@nestjs/common';
 import { SaveVehicleDto } from './dto/save-vehicle.dto';
 import { SaveVehicleHeadersDto } from './dto/save-vehicle-headers.dto';
@@ -29,6 +30,7 @@ import type { Express, Response } from 'express';
 import 'multer';
 import { VehicleService } from './vehicle.service';
 import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
+import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -83,8 +85,9 @@ export class VehicleController {
     return { message: 'Registra um veículo.' };
   }
 
-  // Instancia CurrencyPipe com new CurrencyPipe() (ou passando locale e currency)
+  // @UsePipes(UppercasePipe) define o escopo de método para os parâmetros do handler
   @Patch()
+  @UsePipes(UppercasePipe)
   update(
     @Query('id', ParseIntPipe) id: number,
     @Body('brand') brand: string,
@@ -99,7 +102,19 @@ export class VehicleController {
     @Body('purchaseValue', new CurrencyPipe())
     purchaseValue: string,
   ) {
-    console.log('Dentro do Controller: ', purchaseValue);
+    console.log('Dentro do Controller: ');
+    console.log(
+      brand,
+      model,
+      color,
+      year,
+      seats,
+      doors,
+      isEletric,
+      engine,
+      features,
+      purchaseValue,
+    );
 
     // TODO: Atualizar de um veículo (parcial)
     return { message: 'Atualiza parte de um veículo.' };
