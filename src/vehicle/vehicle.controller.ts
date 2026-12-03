@@ -3,7 +3,6 @@ import {
   Controller,
   Delete,
   Get,
-  Headers,
   HttpCode,
   HttpStatus,
   Param,
@@ -13,17 +12,15 @@ import {
   Put,
   Query,
   Res,
-  UploadedFile,
   UseInterceptors,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
 import { SaveVehicleDto } from './dto/save-vehicle.dto';
-import { SaveVehicleHeadersDto } from './dto/save-vehicle-headers.dto';
 import { FindVehicleDto } from './dto/find-vehicle.dto';
 import { FindByIdVehicleDto } from './dto/find-by-id-vehicle.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
-import type { Express, Response } from 'express';
+import type { Response } from 'express';
 import 'multer';
 import { VehicleService } from './vehicle.service';
 import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
@@ -63,20 +60,20 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
-  // Intercepta o campo 'cover' de requisições multipart/form-data via Multer
+  // Habilita { transform: true } no ValidationPipe para executar @Transform e instanciar SaveVehicleDto
   @Post()
   @UseInterceptors(FileInterceptor('cover'))
   save(
-    @Body() body: SaveVehicleDto,
-    @UploadedFile() cover: Express.Multer.File,
-    @Headers() headers: SaveVehicleHeadersDto,
+    @Body(new ValidationPipe({ transform: true })) body: SaveVehicleDto,
+    // @UploadedFile() cover: Express.Multer.File,
+    // @Headers() headers: SaveVehicleHeadersDto,
   ) {
     // Campos de texto enviados no form-data
     console.log('BODY: ', body);
     // Metadados e buffer/arquivo processado pelo FileInterceptor('cover')
-    console.log('COVER: ', cover);
+    // console.log('COVER: ', cover);
     // Cabeçalhos HTTP da requisição
-    console.log('HEADERS: ', headers);
+    // console.log('HEADERS: ', headers);
 
     // TODO: Registrar um veículo
     return { message: 'Registra um veículo.' };
