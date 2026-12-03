@@ -9,6 +9,12 @@ import {
 // PipeTransform exige a implementação do método transform(value, metadata?)
 @Injectable()
 export class CurrencyPipe implements PipeTransform {
+  // Recebe locale e currency no construtor com valores padrão para pt-BR / BRL
+  constructor(
+    private readonly locale: string = 'pt-BR',
+    private readonly currency: string = 'BRL',
+  ) {}
+
   transform(value: any) {
     console.log('Dentro do Pipe: ', value);
 
@@ -42,11 +48,11 @@ export class CurrencyPipe implements PipeTransform {
     );
   }
 
-  // Centraliza a formatação em moeda brasileira (BRL) usando Intl.NumberFormat
+  // Usa os parâmetros configurados no construtor para formatar a moeda
   private format(value: number): string {
-    return Intl.NumberFormat('pt-BR', {
+    return Intl.NumberFormat(this.locale, {
       style: 'currency',
-      currency: 'BRL',
+      currency: this.currency,
     }).format(value);
   }
 }

@@ -83,7 +83,7 @@ export class VehicleController {
     return { message: 'Registra um veículo.' };
   }
 
-  // Aplica CurrencyPipe ao campo 'purchaseValue' antes de injetá-lo em update()
+  // Instancia CurrencyPipe com new CurrencyPipe() (ou passando locale e currency)
   @Patch()
   update(
     @Query('id', ParseIntPipe) id: number,
@@ -96,7 +96,8 @@ export class VehicleController {
     @Body('isEletric', ParseBoolPipe) isEletric: boolean,
     @Body('engine', ParseFloatPipe) engine: number,
     @Body('features', ParseArrayPipe) features: Array<string>,
-    @Body('purchaseValue', CurrencyPipe) purchaseValue: string,
+    @Body('purchaseValue', new CurrencyPipe())
+    purchaseValue: string,
   ) {
     console.log('Dentro do Controller: ', purchaseValue);
 
