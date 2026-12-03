@@ -78,6 +78,8 @@ Content-Type: application/json
     "brand": "Jeep",
     "model": "Compass",
     "color": "Branco",
+    "seats": 5,
+    "doors": 4,
     "year": 2023,
     "isEletric": false,
     "engine": 2.0,

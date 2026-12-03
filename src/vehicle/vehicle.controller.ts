@@ -1,16 +1,12 @@
 import {
   Body,
   Controller,
-  DefaultValuePipe,
   Delete,
   Get,
   Headers,
   HttpCode,
   HttpStatus,
   Param,
-  ParseArrayPipe,
-  ParseBoolPipe,
-  ParseFloatPipe,
   ParseIntPipe,
   Patch,
   Post,
@@ -20,6 +16,7 @@ import {
   UploadedFile,
   UseInterceptors,
   UsePipes,
+  ValidationPipe,
 } from '@nestjs/common';
 import { SaveVehicleDto } from './dto/save-vehicle.dto';
 import { SaveVehicleHeadersDto } from './dto/save-vehicle-headers.dto';
@@ -29,8 +26,8 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import type { Express, Response } from 'express';
 import 'multer';
 import { VehicleService } from './vehicle.service';
-import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
 import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
+import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -85,36 +82,16 @@ export class VehicleController {
     return { message: 'Registra um veículo.' };
   }
 
-  // @UsePipes(UppercasePipe) define o escopo de método para os parâmetros do handler
+  // Valida o objeto body contra UpdateVehicleDto usando ValidationPipe
+  // Mantém @UsePipes(UppercasePipe) no escopo do método
   @Patch()
   @UsePipes(UppercasePipe)
   update(
     @Query('id', ParseIntPipe) id: number,
-    @Body('brand') brand: string,
-    @Body('model') model: string,
-    @Body('color') color: string,
-    @Body('year', new DefaultValuePipe(2025), ParseIntPipe) year: number,
-    @Body('seats', new DefaultValuePipe(5), ParseIntPipe) seats: number,
-    @Body('doors', new DefaultValuePipe(4), ParseIntPipe) doors: number,
-    @Body('isEletric', ParseBoolPipe) isEletric: boolean,
-    @Body('engine', ParseFloatPipe) engine: number,
-    @Body('features', ParseArrayPipe) features: Array<string>,
-    @Body('purchaseValue', new CurrencyPipe())
-    purchaseValue: string,
+    @Body(new ValidationPipe()) body: UpdateVehicleDto,
   ) {
     console.log('Dentro do Controller: ');
-    console.log(
-      brand,
-      model,
-      color,
-      year,
-      seats,
-      doors,
-      isEletric,
-      engine,
-      features,
-      purchaseValue,
-    );
+    console.log(body);
 
     // TODO: Atualizar de um veículo (parcial)
     return { message: 'Atualiza parte de um veículo.' };
