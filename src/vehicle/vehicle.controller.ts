@@ -28,6 +28,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import type { Express, Response } from 'express';
 import 'multer';
 import { VehicleService } from './vehicle.service';
+import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -82,7 +83,7 @@ export class VehicleController {
     return { message: 'Registra um veículo.' };
   }
 
-  // Encadeia DefaultValuePipe antes de ParseIntPipe para normalizar valores ausentes
+  // Aplica CurrencyPipe ao campo 'purchaseValue' antes de injetá-lo em update()
   @Patch()
   update(
     @Query('id', ParseIntPipe) id: number,
@@ -95,19 +96,9 @@ export class VehicleController {
     @Body('isEletric', ParseBoolPipe) isEletric: boolean,
     @Body('engine', ParseFloatPipe) engine: number,
     @Body('features', ParseArrayPipe) features: Array<string>,
+    @Body('purchaseValue', CurrencyPipe) purchaseValue: string,
   ) {
-    console.log('ID: ', id);
-    console.log(
-      brand,
-      model,
-      color,
-      year,
-      seats,
-      doors,
-      isEletric,
-      engine,
-      features,
-    );
+    console.log('Dentro do Controller: ', purchaseValue);
 
     // TODO: Atualizar de um veículo (parcial)
     return { message: 'Atualiza parte de um veículo.' };

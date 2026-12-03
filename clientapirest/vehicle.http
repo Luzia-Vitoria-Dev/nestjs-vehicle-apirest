@@ -81,7 +81,8 @@ Content-Type: application/json
     "year": 2023,
     "isEletric": false,
     "engine": 2.0,
-    "features": ["Ar Condicionado", "Direção Elétrica"]
+    "features": ["Ar Condicionado", "Direção Elétrica"],
+    "purchaseValue": "95.000,00"
 }
 
 ###
