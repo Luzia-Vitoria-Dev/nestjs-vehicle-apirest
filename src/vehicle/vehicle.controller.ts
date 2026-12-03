@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  DefaultValuePipe,
   Delete,
   Get,
   Headers,
@@ -81,16 +82,16 @@ export class VehicleController {
     return { message: 'Registra um veículo.' };
   }
 
-  // Converte query param 'id' e campos numéricos do body para number com ParseIntPipe
+  // Encadeia DefaultValuePipe antes de ParseIntPipe para normalizar valores ausentes
   @Patch()
   update(
     @Query('id', ParseIntPipe) id: number,
     @Body('brand') brand: string,
     @Body('model') model: string,
     @Body('color') color: string,
-    @Body('year', ParseIntPipe) year: number,
-    @Body('seats', ParseIntPipe) seats: number,
-    @Body('doors', ParseIntPipe) doors: number,
+    @Body('year', new DefaultValuePipe(2025), ParseIntPipe) year: number,
+    @Body('seats', new DefaultValuePipe(5), ParseIntPipe) seats: number,
+    @Body('doors', new DefaultValuePipe(4), ParseIntPipe) doors: number,
     @Body('isEletric', ParseBoolPipe) isEletric: boolean,
     @Body('engine', ParseFloatPipe) engine: number,
     @Body('features', ParseArrayPipe) features: Array<string>,
