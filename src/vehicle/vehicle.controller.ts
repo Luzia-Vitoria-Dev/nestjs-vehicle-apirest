@@ -7,6 +7,9 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  ParseArrayPipe,
+  ParseBoolPipe,
+  ParseFloatPipe,
   ParseIntPipe,
   Patch,
   Post,
@@ -87,10 +90,23 @@ export class VehicleController {
     @Body('color') color: string,
     @Body('year', ParseIntPipe) year: number,
     @Body('seats', ParseIntPipe) seats: number,
-    @Body('year', ParseIntPipe) doors: number,
+    @Body('doors', ParseIntPipe) doors: number,
+    @Body('isEletric', ParseBoolPipe) isEletric: boolean,
+    @Body('engine', ParseFloatPipe) engine: number,
+    @Body('features', ParseArrayPipe) features: Array<string>,
   ) {
     console.log('ID: ', id);
-    console.log(brand, model, color, year, seats, doors);
+    console.log(
+      brand,
+      model,
+      color,
+      year,
+      seats,
+      doors,
+      isEletric,
+      engine,
+      features,
+    );
 
     // TODO: Atualizar de um veículo (parcial)
     return { message: 'Atualiza parte de um veículo.' };
