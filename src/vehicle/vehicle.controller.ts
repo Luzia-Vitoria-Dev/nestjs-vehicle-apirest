@@ -25,6 +25,7 @@ import 'multer';
 import { VehicleService } from './vehicle.service';
 import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
+import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -60,16 +61,17 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
-  // Habilita { transform: true } no ValidationPipe para executar @Transform e instanciar SaveVehicleDto
+  // Valida o DTO inteiro com ValidationPipe e formata purchaseValue com CurrencyPipe
   @Post()
   @UseInterceptors(FileInterceptor('cover'))
   save(
     @Body(new ValidationPipe({ transform: true })) body: SaveVehicleDto,
+    @Body('purchaseValue', new CurrencyPipe()) purchaseValue: string,
     // @UploadedFile() cover: Express.Multer.File,
     // @Headers() headers: SaveVehicleHeadersDto,
   ) {
     // Campos de texto enviados no form-data
-    console.log('BODY: ', body);
+    console.log({ ...body, purchaseValue });
     // Metadados e buffer/arquivo processado pelo FileInterceptor('cover')
     // console.log('COVER: ', cover);
     // Cabeçalhos HTTP da requisição
