@@ -61,11 +61,18 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
-  // Valida o DTO inteiro com ValidationPipe e formata purchaseValue com CurrencyPipe
+  // Combina transform: true com whitelist e forbidNonWhitelisted para filtrar a entrada
   @Post()
   @UseInterceptors(FileInterceptor('cover'))
   save(
-    @Body(new ValidationPipe({ transform: true })) body: SaveVehicleDto,
+    @Body(
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+        forbidNonWhitelisted: true,
+      }),
+    )
+    body: SaveVehicleDto,
     @Body('purchaseValue', new CurrencyPipe()) purchaseValue: string,
     // @UploadedFile() cover: Express.Multer.File,
     // @Headers() headers: SaveVehicleHeadersDto,
