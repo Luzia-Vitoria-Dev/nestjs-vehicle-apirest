@@ -16,27 +16,6 @@ Authorization: Bearer ygtwgtrg46te4rw6yju6j4
 ###
 
 POST http://localhost:3001/api/v1/vehicle
-Content-Type: application/json
-
-{
-    "brand": "Toyota",
-    "model": "Corola",
-    "color": "Prata",
-    "year": 2022,
-    "seats": 4,
-    "doors": 4
-}
-
-###
-
-POST http://localhost:3001/api/v1/vehicle
-Content-Type: application/x-www-form-urlencoded
-
-brand=Volkswagen&model=Tiguan&color=Branco&year=2023&seats=5&doors=4
-
-###
-
-POST http://localhost:3001/api/v1/vehicle
 Authorization: Bearer ygtwgtrg46te4rw6yju6j4
 Content-Type: multipart/form-data; boundary=--WebKitFormBoundary2Q3W
 
@@ -57,13 +36,13 @@ Content-Disposition: form-data; name="year"
 
 2023
 ----WebKitFormBoundary2Q3W
-Content-Disposition: form-data; name="seats"
-
-5
-----WebKitFormBoundary2Q3W
 Content-Disposition: form-data; name="doors"
 
 4
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="seats"
+
+5
 ----WebKitFormBoundary2Q3W
 Content-Disposition: form-data; name="purchaseValue"
 

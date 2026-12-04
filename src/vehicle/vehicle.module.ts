@@ -1,4 +1,9 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+} from '@nestjs/common';
 import { VehicleController } from './vehicle.controller';
 import { MaintenenceController } from './maintenence/maintenence.controller';
 import { InspectionController } from './inspection/inspection.controller';
@@ -11,8 +16,15 @@ import { AuthorizationMiddleware } from 'src/middlewares/authorization/authoriza
   providers: [VehicleService],
 })
 export class VehicleModule implements NestModule {
-  // Configura o middleware para rodar nas rotas pertencentes ao VehicleController
+  // Restringe o AuthorizationMiddleware às rotas e métodos HTTP especificados
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(AuthorizationMiddleware).forRoutes(VehicleController);
+    consumer.apply(AuthorizationMiddleware).forRoutes(
+      { path: 'api/v1/vehicle', method: RequestMethod.ALL },
+      { path: 'api/v1/vehicle/:id', method: RequestMethod.ALL },
+      {
+        path: 'api/v1/vehicle/:brand/:doors/seats/:seats',
+        method: RequestMethod.GET,
+      },
+    );
   }
 }

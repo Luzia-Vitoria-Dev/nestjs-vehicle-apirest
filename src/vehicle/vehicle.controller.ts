@@ -15,14 +15,13 @@ import {
   UploadedFile,
   UseInterceptors,
   UsePipes,
-  ValidationPipe,
 } from '@nestjs/common';
+import type { Response } from 'express';
+import 'multer';
 import { SaveVehicleDto } from './dto/save-vehicle.dto';
 import { FindVehicleDto } from './dto/find-vehicle.dto';
 import { FindByIdVehicleDto } from './dto/find-by-id-vehicle.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
-import type { Response } from 'express';
-import 'multer';
 import { VehicleService } from './vehicle.service';
 import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
@@ -74,7 +73,7 @@ export class VehicleController {
     // @Headers() headers: SaveVehicleHeadersDto,
   ) {
     // Campos de texto enviados no form-data
-    console.log({ ...body, purchaseValue });
+    // console.log({ ...body, purchaseValue });
     // Metadados e buffer/arquivo processado pelo FileInterceptor('cover')
     console.log('COVER: ', cover);
     // Cabeçalhos HTTP da requisição
@@ -90,9 +89,9 @@ export class VehicleController {
   @UsePipes(UppercasePipe)
   update(
     @Query('id', ParseIntPipe) id: number,
-    @Body(new ValidationPipe()) body: UpdateVehicleDto,
+    @Body() body: UpdateVehicleDto,
   ) {
-    console.log('Dentro do Controller: ');
+    console.log('Dentro do Controller:');
     console.log(body);
 
     // TODO: Atualizar de um veículo (parcial)
