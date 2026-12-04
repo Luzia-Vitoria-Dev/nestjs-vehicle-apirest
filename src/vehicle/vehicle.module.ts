@@ -16,15 +16,14 @@ import { AuthorizationMiddleware } from 'src/middlewares/authorization/authoriza
   providers: [VehicleService],
 })
 export class VehicleModule implements NestModule {
-  // Restringe o AuthorizationMiddleware às rotas e métodos HTTP especificados
+  // Aplica o middleware a VehicleController, exceto nas rotas/métodos listados em .exclude()
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(AuthorizationMiddleware).forRoutes(
-      { path: 'api/v1/vehicle', method: RequestMethod.ALL },
-      { path: 'api/v1/vehicle/:id', method: RequestMethod.ALL },
-      {
-        path: 'api/v1/vehicle/:brand/:doors/seats/:seats',
-        method: RequestMethod.GET,
-      },
-    );
+    consumer
+      .apply(AuthorizationMiddleware)
+      .exclude(
+        { path: 'api/v1/vehicle', method: RequestMethod.GET },
+        { path: 'api/v1/vehicle/:id', method: RequestMethod.PUT },
+      )
+      .forRoutes(VehicleController);
   }
 }
