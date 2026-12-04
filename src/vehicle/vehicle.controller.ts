@@ -63,13 +63,14 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
-  // Valida o arquivo 'cover' com FileValidationPipe após interceptação do Multer
+  // Instancia FileValidationPipe exigindo 'image/jpeg' e limite de 3 MB
   @Post()
   @UseInterceptors(FileInterceptor('cover'))
   save(
     @Body() body: SaveVehicleDto,
     @Body('purchaseValue', new CurrencyPipe()) purchaseValue: string,
-    @UploadedFile(FileValidationPipe) cover: Express.Multer.File,
+    @UploadedFile(new FileValidationPipe(['image/jpeg'], 3 * 1024 * 1024))
+    cover: Express.Multer.File,
     // @Headers() headers: SaveVehicleHeadersDto,
   ) {
     // Campos de texto enviados no form-data
