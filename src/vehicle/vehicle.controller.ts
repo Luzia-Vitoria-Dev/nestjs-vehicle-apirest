@@ -12,6 +12,7 @@ import {
   Put,
   Query,
   Res,
+  UploadedFile,
   UseInterceptors,
   UsePipes,
   ValidationPipe,
@@ -26,6 +27,7 @@ import { VehicleService } from './vehicle.service';
 import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
+import { FileValidationPipe } from 'src/pipes/file-validation/file-validation.pipe';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -61,19 +63,19 @@ export class VehicleController {
     return { message: 'Retorna um veículo por id.' };
   }
 
-  // Recebe body já validado e transformado pelo ValidationPipe global em main.ts
+  // Valida o arquivo 'cover' com FileValidationPipe após interceptação do Multer
   @Post()
   @UseInterceptors(FileInterceptor('cover'))
   save(
     @Body() body: SaveVehicleDto,
     @Body('purchaseValue', new CurrencyPipe()) purchaseValue: string,
-    // @UploadedFile() cover: Express.Multer.File,
+    @UploadedFile(FileValidationPipe) cover: Express.Multer.File,
     // @Headers() headers: SaveVehicleHeadersDto,
   ) {
     // Campos de texto enviados no form-data
     console.log({ ...body, purchaseValue });
     // Metadados e buffer/arquivo processado pelo FileInterceptor('cover')
-    // console.log('COVER: ', cover);
+    console.log('COVER: ', cover);
     // Cabeçalhos HTTP da requisição
     // console.log('HEADERS: ', headers);
 
