@@ -27,7 +27,7 @@ import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
 import { FileValidationPipe } from 'src/pipes/file-validation/file-validation.pipe';
-import { LoginInterceptor } from 'src/interceptors/login/login.interceptor';
+import { LoggingInterceptor } from 'src/interceptors/logging/logging.interceptor';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -85,17 +85,20 @@ export class VehicleController {
   }
 
   // Valida o objeto body contra UpdateVehicleDto usando ValidationPipe
-  // Aplica LoginInterceptor apenas neste manipulador de rota (@Patch)
+  // Aplica LoggingInterceptor no @Patch() e simula atraso de 6000ms (6s)
   // Mantém @UsePipes(UppercasePipe) no escopo do método
   @Patch()
-  @UseInterceptors(LoginInterceptor)
+  @UseInterceptors(LoggingInterceptor)
   @UsePipes(UppercasePipe)
-  update(
+  async update(
     @Query('id', ParseIntPipe) id: number,
     @Body() body: UpdateVehicleDto,
   ) {
     console.log('Dentro do Controller:');
     // console.log(body);
+
+    // Simula operação lenta (6s > 5s de timeout configurado no interceptor)
+    await new Promise((resolve) => setTimeout(resolve, 6000));
 
     // TODO: Atualizar de um veículo (parcial)
     return { message: 'Atualiza parte de um veículo.' };
