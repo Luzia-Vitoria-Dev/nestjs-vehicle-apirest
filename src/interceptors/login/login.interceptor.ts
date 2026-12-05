@@ -4,17 +4,23 @@ import {
   Injectable,
   NestInterceptor,
 } from '@nestjs/common';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 
-// Interceptor que executa lógica antes do manipulador de rota e delega ao RxJS Observable
+// Interceptor que captura o instante inicial antes do handler e mede o tempo no retorno
 @Injectable()
 export class LoginInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    console.log(
-      `Passamos pelo Interceptor (antes de executar o manipulador de rota)`,
-    );
+    // Etapa 1 (antes do manipulador de rota): marca o início da execução
+    const now = Date.now();
 
-    // Invoca o próximo elemento do pipeline (próximo interceptor ou route handler)
-    return next.handle();
+    // Invoca o próximo elemento do pipeline e intercepta o fluxo de saída com tap()
+    return next.handle().pipe(
+      // Etapa 2 (depois do manipulador de rota): executa efeito colateral sem alterar o valor emitido
+      tap(() => {
+        console.log(
+          `Tempo de execução do manipulador de rota ${Date.now() - now}ms`,
+        );
+      }),
+    );
   }
 }
