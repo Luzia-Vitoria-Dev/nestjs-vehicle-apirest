@@ -57,6 +57,7 @@ Content-Type: image/jpeg
 ###
 
 PATCH http://localhost:3001/api/v1/vehicle?id=50
+Authorization: Bearer ygtwgtrg46te4rw6yju6j4
 Content-Type: application/json
 
 {

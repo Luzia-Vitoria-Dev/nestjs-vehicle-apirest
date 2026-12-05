@@ -27,6 +27,7 @@ import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
 import { FileValidationPipe } from 'src/pipes/file-validation/file-validation.pipe';
+import { LoginInterceptor } from 'src/interceptors/login/login.interceptor';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -84,15 +85,17 @@ export class VehicleController {
   }
 
   // Valida o objeto body contra UpdateVehicleDto usando ValidationPipe
+  // Aplica LoginInterceptor apenas neste manipulador de rota (@Patch)
   // Mantém @UsePipes(UppercasePipe) no escopo do método
   @Patch()
+  @UseInterceptors(LoginInterceptor)
   @UsePipes(UppercasePipe)
   update(
     @Query('id', ParseIntPipe) id: number,
     @Body() body: UpdateVehicleDto,
   ) {
     console.log('Dentro do Controller:');
-    console.log(body);
+    // console.log(body);
 
     // TODO: Atualizar de um veículo (parcial)
     return { message: 'Atualiza parte de um veículo.' };
