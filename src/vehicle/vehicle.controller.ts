@@ -34,8 +34,11 @@ export class VehicleController {
   constructor(private vehicleService: VehicleService) {}
 
   // Recebe todos os query params agrupados no objeto tipado por FindVehicleDto
+  // Registra passagem pelo manipulador antes de delegar ao VehicleService
   @Get()
   findAll(@Query() data: FindVehicleDto) {
+    console.log('Passamos pelo manipulador de rota');
+
     return this.vehicleService.findAll(data);
   }
 

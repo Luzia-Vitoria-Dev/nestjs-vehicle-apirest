@@ -6,7 +6,7 @@ import { FindVehicleDto } from './dto/find-vehicle.dto';
 export class VehicleService {
   // Encapsula a lógica de listagem/filtro fora do controller
   findAll(data: FindVehicleDto) {
-    console.log('Dados recebidos no service: ', data);
+    console.log('Passamos pelo service: ', data);
 
     // TODO: Retornar todos os registros de veículos
     return [{ brand: 'Toyota' }, { brand: 'Ford' }, { brand: 'Honda' }];
