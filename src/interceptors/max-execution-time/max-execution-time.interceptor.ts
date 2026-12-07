@@ -6,11 +6,13 @@ import {
 } from '@nestjs/common';
 import { Observable, timeout } from 'rxjs';
 
-// Responsabilidade única: impor limite de 5000ms (5s) ao fluxo do manipulador
+// Interceptor configurável por parâmetro de tempo limite (padrão: 5000ms)
 @Injectable()
 export class MaxExecutionTimeInterceptor implements NestInterceptor {
+  constructor(private readonly timeout: number = 5000) {}
+
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    // Interrompe o Observable com TimeoutError se não emitir dentro de 5000ms
-    return next.handle().pipe(timeout(5000));
+    // Aplica o limite dinâmico configurado na instância do interceptor
+    return next.handle().pipe(timeout(this.timeout));
   }
 }

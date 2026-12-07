@@ -6,17 +6,21 @@ import {
 } from '@nestjs/common';
 import { map, Observable } from 'rxjs';
 
-// Responsabilidade única: sanitizar/filtrar campos internos (vin) de Vehicle[]
+// Interceptor configurável com a lista de chaves a remover de cada Vehicle
 @Injectable()
 export class ResponseDataFilterInterceptor implements NestInterceptor {
+  constructor(private readonly dataFilter: string[] = []) {}
+
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    // Transforma o array retornado pelo handler removendo `vin` de cada Vehicle
+    // Filtra dinamicamente os campos especificados em `this.dataFilter` em cada item
     return next.handle().pipe(
       map((data: Vehicle[]) => {
-        console.log('Dados recebidos do manipulador de rota: ', data);
+        console.log(this.dataFilter, data);
 
         const filteredData = data.map((item: Vehicle) => {
-          delete item.vin;
+          this.dataFilter.map((value) => {
+            delete item[value as keyof Vehicle];
+          });
           return item;
         });
 

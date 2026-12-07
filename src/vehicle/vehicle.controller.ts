@@ -35,9 +35,9 @@ export class VehicleController {
   constructor(private vehicleService: VehicleService) {}
 
   // Recebe todos os query params agrupados no objeto tipado por FindVehicleDto
-  // Aplica ResponseDataFilterInterceptor apenas no findAll() para remover `vin` de Vehicle[]
+  // Instancia ResponseDataFilterInterceptor passando ['vin'] como lista de campos a remover
   @Get()
-  @UseInterceptors(ResponseDataFilterInterceptor)
+  @UseInterceptors(new ResponseDataFilterInterceptor(['vin']))
   findAll(@Query() data: FindVehicleDto) {
     console.log('Passamos pelo manipulador de rota');
 

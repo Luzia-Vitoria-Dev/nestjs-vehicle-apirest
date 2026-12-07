@@ -8,10 +8,10 @@ import { ResponseUnsafeHeadersRemoverInterceptor } from './interceptors/response
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Registra globalmente os interceptores transversais de logging, timeout e headers
+  // Registra globalmente os interceptores e configura limite de 10000ms (10s) no timeout
   app.useGlobalInterceptors(
     new LoggingInterceptor(),
-    new MaxExecutionTimeInterceptor(),
+    new MaxExecutionTimeInterceptor(10000),
     new ResponseUnsafeHeadersRemoverInterceptor(),
   );
 
