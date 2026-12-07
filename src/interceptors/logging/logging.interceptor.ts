@@ -7,7 +7,7 @@ import {
 import { Request, Response } from 'express';
 import { map, Observable, tap, timeout } from 'rxjs';
 
-// Interceptor que acessa o contexto HTTP, transforma a resposta e ajusta cabeçalhos
+// Interceptor que acessa o contexto HTTP, filtra campos da resposta e ajusta cabeçalhos
 @Injectable()
 export class LoggingInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
@@ -22,18 +22,25 @@ export class LoggingInterceptor implements NestInterceptor {
     // Etapa 1 (antes do manipulador de rota): marca o início da execução
     const now = Date.now();
 
-    // Aplica timeout de 5000ms (5s) ao Observable do handler e encadeia tap() no retorno
+    // Aplica timeout de 5000ms (5s), remove o campo `vin` de cada Vehicle no map() e registra no tap()
     return next
       .handle()
       .pipe(timeout(5000))
       .pipe(
-        map((data: Array<{ brand: string }>) => {
+        map((data: Vehicle[]) => {
           console.log('Dados recebidos do manipulador de rota: ', data);
-          return data[0];
+
+          // Remove `vin` de cada objeto antes de enviar a resposta ao cliente
+          const filteredData = data.map((item: Vehicle) => {
+            delete item.vin;
+            return item;
+          });
+
+          return filteredData;
         }),
       )
       .pipe(
-        // Etapa 2 (depois do manipulador de rota): executa apenas se emitir antes do timeout
+        // Etapa 2 (depois do manipulador de rota): manipula Response e mede o tempo total
         tap(() => {
           const res: Response = httpContext.getResponse();
           res.removeHeader('X-Powered-By');
