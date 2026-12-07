@@ -27,7 +27,7 @@ import { UppercasePipe } from 'src/pipes/uppercase/uppercase.pipe';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
 import { FileValidationPipe } from 'src/pipes/file-validation/file-validation.pipe';
-import { LoggingInterceptor } from 'src/interceptors/logging/logging.interceptor';
+import { ResponseDataFilterInterceptor } from './interceptors/response-data-filter/response-data-filter.interceptor';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -35,9 +35,9 @@ export class VehicleController {
   constructor(private vehicleService: VehicleService) {}
 
   // Recebe todos os query params agrupados no objeto tipado por FindVehicleDto
-  // Aplica LoggingInterceptor no findAll() para filtrar campos de Vehicle[] na saída
+  // Aplica ResponseDataFilterInterceptor apenas no findAll() para remover `vin` de Vehicle[]
   @Get()
-  @UseInterceptors(LoggingInterceptor)
+  @UseInterceptors(ResponseDataFilterInterceptor)
   findAll(@Query() data: FindVehicleDto) {
     console.log('Passamos pelo manipulador de rota');
 
