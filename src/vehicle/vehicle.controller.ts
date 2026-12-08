@@ -30,6 +30,7 @@ import { FileValidationPipe } from 'src/pipes/file-validation/file-validation.pi
 import { ResponseDataFilterInterceptor } from './interceptors/response-data-filter/response-data-filter.interceptor';
 import { Roles } from 'src/decorators/roles/roles.decorator';
 import { UserRole } from 'src/common/enums/user-role.enum';
+import { GetId } from 'src/decorators/get-id.decorator';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -123,13 +124,14 @@ export class VehicleController {
       .json({ message: 'Atualiza todos os dados de um veículo' });
   }
 
-  // Usa HttpStatus.NO_CONTENT (204) com @HttpCode() mantendo a resposta padrão do Nest.js
+  // Usa @Roles(UserRole.PUBLIC) para liberar no AuthGuard e @GetId() para resolver o id
   @Delete(':id')
+  @Roles(UserRole.PUBLIC)
   @HttpCode(HttpStatus.NO_CONTENT)
-  delete(@Param('id') id: string) {
-    console.log('ID: ', id);
+  delete(@GetId() id: string) {
+    console.log(`Remove um veículo ${id}`);
 
     // TODO: Remover um veículo
-    return { message: 'Remove um veículo.' };
+    return { message: `Remove um veículo ${id}` };
   }
 }

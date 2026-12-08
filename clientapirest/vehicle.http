@@ -80,3 +80,4 @@ PUT http://localhost:3001/api/v1/vehicle/75
 ###
 
 DELETE http://localhost:3001/api/v1/vehicle/100
+Authorization: Bearer ygtwgtrg46te4rw6yju6j4

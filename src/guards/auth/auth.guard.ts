@@ -18,6 +18,11 @@ export class AuthGuard implements CanActivate {
     console.log('Metadado do contexto de execução: ', roles);
     console.log('Passamos pelo Guard');
 
+    // Rotas sem @Roles(...) retornam `undefined`; bloqueia explicitamente para evitar erro em `.includes()`
+    if (typeof roles === 'undefined') {
+      return false;
+    }
+
     if (roles.includes(UserRole.PUBLIC)) {
       return true;
     }
