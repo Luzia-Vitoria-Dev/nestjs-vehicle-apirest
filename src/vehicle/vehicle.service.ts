@@ -22,6 +22,12 @@ export class VehicleService {
     // 1 - Verificar se o item a ser substituído existe
     throw new RecordNotFoundError(id);
 
+    /*
+    throw new Error(
+      `Erro: Item de ID ${id} não foi localizado no banco de dados`,
+    );
+    */
+
     // 2 - Inserir o novo item no banco de dados
 
     // 3 - Inativar o item antigo no banco de dados

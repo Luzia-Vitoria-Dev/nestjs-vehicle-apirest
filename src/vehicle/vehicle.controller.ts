@@ -2,6 +2,8 @@ import {
   Body,
   Controller,
   Get,
+  InternalServerErrorException,
+  NotFoundException,
   Param,
   ParseIntPipe,
   Patch,
@@ -27,7 +29,7 @@ import { Roles } from 'src/decorators/roles/roles.decorator';
 import { UserRole } from 'src/common/enums/user-role.enum';
 import { GetId } from 'src/decorators/get-id.decorator';
 import { DeleteDecorator } from './decorators/delete-decorator.decorator';
-import { TooManyRequestsHttpException } from 'src/errors/too-many-requests-http-exception';
+import { RecordNotFoundError } from 'src/errors/record-not-found-error';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -110,22 +112,18 @@ export class VehicleController {
     return { message: 'Atualiza parte de um veículo.' };
   }
 
-  // Lança TooManyRequestsHttpException (429) no controller antes de chamar o service
+  // Captura erros do service e relança NotFoundException (404) para RecordNotFoundError
   @Put(':id')
   @Roles(UserRole.PUBLIC)
   replace(@Param('id', ParseIntPipe) id: number) {
-    // throw new Error('Erro: A requisição foi mal formada');
-    /*
-    throw new HttpException(
-      'A requisição foi mal formada',
-      HttpStatus.BAD_REQUEST,
-    );
-    */
-    // throw new BadRequestException('A requisição foi mal formada');
-
-    throw new TooManyRequestsHttpException();
-
-    return this.vehicleService.replace(id);
+    try {
+      return this.vehicleService.replace(id);
+    } catch (error: unknown) {
+      if (error instanceof RecordNotFoundError) {
+        throw new NotFoundException(error.message);
+      }
+      throw new InternalServerErrorException();
+    }
   }
 
   // Aplica o decorador composto @DeleteDecorator() (Delete(':id') + Roles(PUBLIC) + HttpCode(204))
