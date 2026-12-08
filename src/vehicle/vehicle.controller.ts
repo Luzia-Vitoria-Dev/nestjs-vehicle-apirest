@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -109,11 +110,19 @@ export class VehicleController {
     return { message: 'Atualiza parte de um veículo.' };
   }
 
-  // Libera PUT via @Roles(UserRole.PUBLIC) e lança Error capturado pela Exception Layer
+  // Lança BadRequestException (400) tratada pelo ExceptionsHandler nativo
   @Put(':id')
   @Roles(UserRole.PUBLIC)
   replace(@Param('id', ParseIntPipe) id: number) {
-    throw new Error('Erro: A requisição foi mal formada');
+    // throw new Error('Erro: A requisição foi mal formada');
+    /*
+    throw new HttpException(
+      'A requisição foi mal formada',
+      HttpStatus.BAD_REQUEST,
+    );
+    */
+    throw new BadRequestException('A requisição foi mal formada');
+
     return this.vehicleService.replace(id);
   }
 
