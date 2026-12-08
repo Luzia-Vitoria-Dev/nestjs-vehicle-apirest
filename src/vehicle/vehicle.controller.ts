@@ -31,6 +31,7 @@ import { FileValidationPipe } from 'src/pipes/file-validation/file-validation.pi
 import { ResponseDataFilterInterceptor } from './interceptors/response-data-filter/response-data-filter.interceptor';
 import { Roles } from 'src/decorators/roles/roles.decorator';
 import { AuthGuard } from 'src/guards/auth/auth.guard';
+import { UserRole } from 'src/common/enums/user-role.enum';
 
 @Controller('api/v1/vehicle')
 @UseGuards(AuthGuard)
@@ -39,9 +40,9 @@ export class VehicleController {
   constructor(private vehicleService: VehicleService) {}
 
   // Recebe todos os query params agrupados no objeto tipado por FindVehicleDto
-  // Define metadado 'roles' = ['guest'] para o manipulador findAll()
+  // Define metadado 'roles' = [UserRole.PUBLIC] para o manipulador findAll()
   @Get()
-  @Roles('guest')
+  @Roles(UserRole.PUBLIC)
   @UseInterceptors(new ResponseDataFilterInterceptor(['vin']))
   findAll(@Query() data: FindVehicleDto) {
     console.log('Passamos pelo manipulador de rota');
@@ -73,9 +74,9 @@ export class VehicleController {
   }
 
   // Instancia FileValidationPipe exigindo 'image/jpeg' e limite de 3 MB
-  // Define metadado 'roles' = ['admin'] para o manipulador save()
+  // Define metadado 'roles' = [UserRole.ADMIN] para o manipulador save()
   @Post()
-  @Roles('admin')
+  @Roles(UserRole.ADMIN)
   @UseInterceptors(FileInterceptor('cover'))
   save(
     @Body() body: SaveVehicleDto,

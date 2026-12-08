@@ -1,8 +1,9 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
+import { UserRole } from 'src/common/enums/user-role.enum';
 
-// Guard que lê metadados definidos por decoradores e decide se o acesso é permitido
+// Guard que avalia permissões comparando metadados contra o enum UserRole
 @Injectable()
 export class AuthGuard implements CanActivate {
   // Injeta o Reflector fornecido nativamente pelo Nest.js
@@ -17,7 +18,7 @@ export class AuthGuard implements CanActivate {
     console.log('Metadado do contexto de execução: ', roles);
     console.log('Passamos pelo Guard');
 
-    if (roles.includes('guest')) {
+    if (roles.includes(UserRole.PUBLIC)) {
       return true;
     }
 
