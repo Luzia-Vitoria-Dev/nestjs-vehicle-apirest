@@ -27,8 +27,8 @@ export class ErrorDetailFilter<T> implements ExceptionFilter {
         path: request.url,
         stack: this.showStack ? exception.stack : '',
       });
+    } else {
+      throw new InternalServerErrorException();
     }
-
-    throw new InternalServerErrorException();
   }
 }

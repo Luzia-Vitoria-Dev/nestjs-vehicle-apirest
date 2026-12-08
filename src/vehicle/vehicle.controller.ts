@@ -28,8 +28,8 @@ import { Roles } from 'src/decorators/roles/roles.decorator';
 import { UserRole } from 'src/common/enums/user-role.enum';
 import { GetId } from 'src/decorators/get-id.decorator';
 import { DeleteDecorator } from './decorators/delete-decorator.decorator';
-import { ErrorDetailFilter } from 'src/filters/error-detail/error-detail.filter';
 import { ServiceErrorToHttpExceptionFilter } from 'src/filters/service-error-to-http-exception/service-error-to-http-exception.filter';
+import { TooManyRequestsHttpException } from 'src/errors/too-many-requests-http-exception';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -114,7 +114,7 @@ export class VehicleController {
 
   // Delega a conversão de erros para ServiceErrorToHttpExceptionFilter e a formatação para ErrorDetailFilter
   @Put(':id')
-  @UseFilters(ServiceErrorToHttpExceptionFilter, new ErrorDetailFilter(true))
+  @UseFilters(ServiceErrorToHttpExceptionFilter)
   @Roles(UserRole.PUBLIC)
   replace(@Param('id', ParseIntPipe) id: number) {
     /*
@@ -131,9 +131,10 @@ export class VehicleController {
     return this.vehicleService.replace(id);
   }
 
-  // Aplica o decorador composto @DeleteDecorator() (Delete(':id') + Roles(PUBLIC) + HttpCode(204))
+  // Lança TooManyRequestsHttpException (429) para ser formatada pelo ErrorDetailFilter global
   @DeleteDecorator()
   delete(@GetId() id: string) {
+    throw new TooManyRequestsHttpException();
     console.log(`Remove um veículo ${id}`);
 
     // TODO: Remover um veículo
