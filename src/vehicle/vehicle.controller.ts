@@ -2,19 +2,16 @@ import {
   Body,
   Controller,
   Get,
-  HttpStatus,
   Param,
   ParseIntPipe,
   Patch,
   Post,
   Put,
   Query,
-  Res,
   UploadedFile,
   UseInterceptors,
   UsePipes,
 } from '@nestjs/common';
-import type { Response } from 'express';
 import 'multer';
 import { SaveVehicleDto } from './dto/save-vehicle.dto';
 import { FindVehicleDto } from './dto/find-vehicle.dto';
@@ -112,15 +109,12 @@ export class VehicleController {
     return { message: 'Atualiza parte de um veículo.' };
   }
 
-  // Converte o parâmetro de rota :id para number antes de montar a resposta 202
+  // Libera PUT via @Roles(UserRole.PUBLIC) e lança Error capturado pela Exception Layer
   @Put(':id')
-  replace(@Param('id', ParseIntPipe) id: number, @Res() res: Response) {
-    console.log('ID: ', id);
-
-    // TODO: Atualizar todos os dados de um veículo (substituir)
-    return res
-      .status(HttpStatus.ACCEPTED)
-      .json({ message: 'Atualiza todos os dados de um veículo' });
+  @Roles(UserRole.PUBLIC)
+  replace(@Param('id', ParseIntPipe) id: number) {
+    throw new Error('Erro: A requisição foi mal formada');
+    return this.vehicleService.replace(id);
   }
 
   // Aplica o decorador composto @DeleteDecorator() (Delete(':id') + Roles(PUBLIC) + HttpCode(204))

@@ -15,4 +15,18 @@ export class VehicleService {
       { brand: 'Honda', model: 'Civic', vin: '4f5dfr' },
     ];
   }
+
+  // Simula verificação prévia e interrompe o fluxo lançando Error padrão do JavaScript
+  replace(id: number) {
+    // 1 - Verificar se o item a ser substituído existe
+    throw new Error(
+      `Erro: Item de ID ${id} não foi localizado no banco de dados`,
+    );
+
+    // 2 - Inserir o novo item no banco de dados
+
+    // 3 - Inativar o item antigo no banco de dados
+
+    return { message: `SERVICE: Substituir veículo ID: ${id}` };
+  }
 }
