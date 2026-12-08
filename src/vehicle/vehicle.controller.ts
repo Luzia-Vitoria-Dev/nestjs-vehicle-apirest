@@ -114,9 +114,9 @@ export class VehicleController {
     return { message: 'Atualiza parte de um veículo.' };
   }
 
-  // Intercepta a NotFoundException relançada pelo try/catch usando ErrorDetailFilter
+  // Instancia ErrorDetailFilter com showStack = true para exibir stack no erro 404
   @Put(':id')
-  @UseFilters(ErrorDetailFilter)
+  @UseFilters(new ErrorDetailFilter(true))
   @Roles(UserRole.PUBLIC)
   replace(@Param('id', ParseIntPipe) id: number) {
     try {
