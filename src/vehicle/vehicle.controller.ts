@@ -13,6 +13,7 @@ import {
   Query,
   Res,
   UploadedFile,
+  UseGuards,
   UseInterceptors,
   UsePipes,
 } from '@nestjs/common';
@@ -28,15 +29,19 @@ import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { CurrencyPipe } from 'src/pipes/currency/currency.pipe';
 import { FileValidationPipe } from 'src/pipes/file-validation/file-validation.pipe';
 import { ResponseDataFilterInterceptor } from './interceptors/response-data-filter/response-data-filter.interceptor';
+import { Roles } from 'src/decorators/roles/roles.decorator';
+import { AuthGuard } from 'src/guards/auth/auth.guard';
 
 @Controller('api/v1/vehicle')
+@UseGuards(AuthGuard)
 export class VehicleController {
   // Injeta VehicleService automaticamente via construtor (Dependency Injection)
   constructor(private vehicleService: VehicleService) {}
 
   // Recebe todos os query params agrupados no objeto tipado por FindVehicleDto
-  // AuthGuard agora vem do nível global (main.ts), sem @UseGuards(AuthGuard) aqui
+  // Define metadado 'roles' = ['guest'] para o manipulador findAll()
   @Get()
+  @Roles('guest')
   @UseInterceptors(new ResponseDataFilterInterceptor(['vin']))
   findAll(@Query() data: FindVehicleDto) {
     console.log('Passamos pelo manipulador de rota');
@@ -68,7 +73,9 @@ export class VehicleController {
   }
 
   // Instancia FileValidationPipe exigindo 'image/jpeg' e limite de 3 MB
+  // Define metadado 'roles' = ['admin'] para o manipulador save()
   @Post()
+  @Roles('admin')
   @UseInterceptors(FileInterceptor('cover'))
   save(
     @Body() body: SaveVehicleDto,

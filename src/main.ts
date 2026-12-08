@@ -4,13 +4,13 @@ import { ValidationPipe } from '@nestjs/common';
 import { LoggingInterceptor } from './interceptors/logging/logging.interceptor';
 import { MaxExecutionTimeInterceptor } from './interceptors/max-execution-time/max-execution-time.interceptor';
 import { ResponseUnsafeHeadersRemoverInterceptor } from './interceptors/response-unsafe-headers-remover/response-unsafe-headers-remover.interceptor';
-import { AuthGuard } from './guards/auth/auth.guard';
+// import { AuthGuard } from './guards/auth/auth.guard';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Registra o AuthGuard globalmente para toda a aplicação Nest.js
-  app.useGlobalGuards(new AuthGuard());
+  // Removido do nível global para aplicar AuthGuard no escopo do VehicleController
+  // app.useGlobalGuards(new AuthGuard());
 
   // Registra globalmente os interceptores e configura limite de 10000ms (10s) no timeout
   app.useGlobalInterceptors(
