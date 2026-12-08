@@ -2,8 +2,6 @@ import {
   Body,
   Controller,
   Get,
-  InternalServerErrorException,
-  NotFoundException,
   Param,
   ParseIntPipe,
   Patch,
@@ -30,8 +28,8 @@ import { Roles } from 'src/decorators/roles/roles.decorator';
 import { UserRole } from 'src/common/enums/user-role.enum';
 import { GetId } from 'src/decorators/get-id.decorator';
 import { DeleteDecorator } from './decorators/delete-decorator.decorator';
-import { RecordNotFoundError } from 'src/errors/record-not-found-error';
 import { ErrorDetailFilter } from 'src/filters/error-detail/error-detail.filter';
+import { ServiceErrorToHttpExceptionFilter } from 'src/filters/service-error-to-http-exception/service-error-to-http-exception.filter';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -114,11 +112,12 @@ export class VehicleController {
     return { message: 'Atualiza parte de um veículo.' };
   }
 
-  // Instancia ErrorDetailFilter com showStack = true para exibir stack no erro 404
+  // Delega a conversão de erros para ServiceErrorToHttpExceptionFilter e a formatação para ErrorDetailFilter
   @Put(':id')
-  @UseFilters(new ErrorDetailFilter(true))
+  @UseFilters(ServiceErrorToHttpExceptionFilter, new ErrorDetailFilter(true))
   @Roles(UserRole.PUBLIC)
   replace(@Param('id', ParseIntPipe) id: number) {
+    /*
     try {
       return this.vehicleService.replace(id);
     } catch (error: unknown) {
@@ -127,6 +126,9 @@ export class VehicleController {
       }
       throw new InternalServerErrorException();
     }
+    */
+
+    return this.vehicleService.replace(id);
   }
 
   // Aplica o decorador composto @DeleteDecorator() (Delete(':id') + Roles(PUBLIC) + HttpCode(204))
