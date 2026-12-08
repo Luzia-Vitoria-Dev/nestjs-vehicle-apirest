@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { FindVehicleDto } from './dto/find-vehicle.dto';
+import { RecordNotFoundError } from 'src/errors/record-not-found-error';
 
 // Marca a classe como um provider gerenciável pelo contêiner de Injeção de Dependência do Nest.js
 @Injectable()
@@ -16,12 +17,10 @@ export class VehicleService {
     ];
   }
 
-  // Simula verificação prévia e interrompe o fluxo lançando Error padrão do JavaScript
+  // Lança erro de domínio RecordNotFoundError quando o registro não é localizado
   replace(id: number) {
     // 1 - Verificar se o item a ser substituído existe
-    throw new Error(
-      `Erro: Item de ID ${id} não foi localizado no banco de dados`,
-    );
+    throw new RecordNotFoundError(id);
 
     // 2 - Inserir o novo item no banco de dados
 
