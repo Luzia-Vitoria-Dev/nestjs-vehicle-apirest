@@ -11,6 +11,7 @@ import {
   Put,
   Query,
   UploadedFile,
+  UseFilters,
   UseInterceptors,
   UsePipes,
 } from '@nestjs/common';
@@ -30,6 +31,7 @@ import { UserRole } from 'src/common/enums/user-role.enum';
 import { GetId } from 'src/decorators/get-id.decorator';
 import { DeleteDecorator } from './decorators/delete-decorator.decorator';
 import { RecordNotFoundError } from 'src/errors/record-not-found-error';
+import { ErrorDetailFilter } from 'src/filters/error-detail/error-detail.filter';
 
 @Controller('api/v1/vehicle')
 export class VehicleController {
@@ -112,8 +114,9 @@ export class VehicleController {
     return { message: 'Atualiza parte de um veículo.' };
   }
 
-  // Captura erros do service e relança NotFoundException (404) para RecordNotFoundError
+  // Intercepta a NotFoundException relançada pelo try/catch usando ErrorDetailFilter
   @Put(':id')
+  @UseFilters(ErrorDetailFilter)
   @Roles(UserRole.PUBLIC)
   replace(@Param('id', ParseIntPipe) id: number) {
     try {
