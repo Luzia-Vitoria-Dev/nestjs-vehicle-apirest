@@ -1,0 +1,83 @@
+GET http://localhost:3001/api/v1/vehicle
+
+###
+
+GET http://localhost:3001/api/v1/vehicle/1
+
+###
+
+GET http://localhost:3001/api/v1/vehicle/jeep/4/seats/7
+
+###
+
+GET http://localhost:3001/api/v1/vehicle?brand=honda&seats=2&uppercase=true
+Authorization: Bearer ygtwgtrg46te4rw6yju6j4
+
+###
+
+POST http://localhost:3001/api/v1/vehicle
+Authorization: Bearer ygtwgtrg46te4rw6yju6j4
+Content-Type: multipart/form-data; boundary=--WebKitFormBoundary2Q3W
+
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="brand"
+
+Volkswagen
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="model"
+
+Tiguan
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="color"
+
+Branco
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="year"
+
+2023
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="doors"
+
+4
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="seats"
+
+5
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="purchaseValue"
+
+115.000,00
+----WebKitFormBoundary2Q3W
+Content-Disposition: form-data; name="cover"; filename="2023-volkswagen-tiguan.jpeg"
+Content-Type: image/jpeg
+
+< C:/Users/LuziaVitoria/Documents/Curso Desenvolvedor Web Full Stack/15-Nest.js/1-Nest.js-Conceitos-Básicos/2023-volkswagen-tiguan.jpeg
+----WebKitFormBoundary2Q3W--
+
+###
+
+PATCH http://localhost:3001/api/v1/vehicle?id=50
+Authorization: Bearer ygtwgtrg46te4rw6yju6j4
+Content-Type: application/json
+
+{
+    "brand": "Jeep",
+    "model": "Compass",
+    "color": "Branco",
+    "seats": 5,
+    "doors": 4,
+    "year": 2023,
+    "isEletric": false,
+    "engine": 2.0,
+    "features": ["Ar Condicionado", "Direção Elétrica"],
+    "purchaseValue": "115.000,00"
+}
+
+###
+
+PUT http://localhost:3001/api/v1/vehicle/75
+
+###
+
+DELETE http://localhost:3001/api/v1/vehicle/100
+Authorization: Bearer ygtwgtrg46te4rw6yju6j4
