@@ -13,10 +13,10 @@ async function bootstrap() {
   // Solicita ao injector do Nest.js a instância de AuthGuard (com Reflector já injetado)
   app.useGlobalGuards(app.get(AuthGuard));
 
-  // Registra globalmente os interceptores e configura limite de 10000ms (10s) no timeout
+  // Registra globalmente os interceptores e configura limite de 4000ms (4s) no timeout
   app.useGlobalInterceptors(
     new LoggingInterceptor(),
-    new MaxExecutionTimeInterceptor(10000),
+    new MaxExecutionTimeInterceptor(4000),
     new ResponseUnsafeHeadersRemoverInterceptor(),
   );
 

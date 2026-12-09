@@ -93,19 +93,18 @@ export class VehicleController {
     return { message: 'Registra um veículo.' };
   }
 
-  // Valida o objeto body contra UpdateVehicleDto usando ValidationPipe
-  // LoggingInterceptor agora vem do nível global (main.ts), sem @UseInterceptors(LoggingInterceptor) aqui
-  // Mantém @UsePipes(UppercasePipe) no escopo do método
+  // Libera PATCH via @Roles(UserRole.PUBLIC) e aguarda 6s (> 4s de timeout) para acionar catchError
   @Patch()
+  @Roles(UserRole.PUBLIC)
   @UsePipes(UppercasePipe)
   async update(
     @Query('id', ParseIntPipe) id: number,
     @Body() body: UpdateVehicleDto,
   ) {
     console.log('Dentro do Controller:');
-    // console.log(body);
+    console.log(body);
 
-    // Simula operação lenta (6s > 5s de timeout configurado no interceptor)
+    // Simula operação lenta (6s > 4s de timeout configurado no interceptor)
     await new Promise((resolve) => setTimeout(resolve, 6000));
 
     // TODO: Atualizar de um veículo (parcial)
